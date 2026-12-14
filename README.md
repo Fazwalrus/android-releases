@@ -1,6 +1,6 @@
 # Fazwalrus Android Releases
 
-Unofficial Android ROM downloads, release notes, and checksums.
+Unofficial Android ROM downloads and release notes.
 
 - [Android Releases Hub](https://fazwalrus.github.io/android-releases/)
 - [Moto Z4 (foles): downloads, install notes, and all source trees](https://fazwalrus.github.io/android-releases/devices/foles/)

@@ -21,7 +21,16 @@ fastboot flash boot_b boot.img</code></pre></li>
 <li>In LineageOS Recovery, select <strong>Factory reset &gt; Format data / factory reset</strong> for a clean install. This erases apps and files on internal storage.</li>
 <li>Select <strong>Apply update &gt; Apply from ADB</strong> and sideload the ROM ZIP using the command above.</li>
 <li>For a first install, the original guide installs the ZIP on both slots: choose <strong>Advanced &gt; Reboot to recovery</strong>, then sideload the same ZIP again. Reboot to recovery once more, then select <strong>Reboot system now</strong>.</li>
-</ol></details>
+</ol></details><script>
+(() => {
+  const guide = document.getElementById('flashing');
+  const openFromLink = () => {
+    if (location.hash === '#flashing') guide.open = true;
+  };
+  openFromLink();
+  window.addEventListener('hashchange', openFromLink);
+})();
+</script>
 <div class="sub"><h3>Source trees</h3><div class="source-grid"><a class="secondary" href="https://github.com/Fazwalrus/android_device_motorola_foles">Device</a><a class="secondary" href="https://github.com/Fazwalrus/android_device_motorola_sm6150-common">Common Device</a><a class="secondary" href="https://github.com/Fazwalrus/android_vendor_motorola_foles">Vendor</a><a class="secondary" href="https://github.com/Fazwalrus/proprietary_vendor_motorola_sm6150-common">Common Vendor</a><a class="secondary" href="https://github.com/Fazwalrus/android_kernel_motorola_sm6150">Kernel</a></div></div>
 <div class="sub"><h3>Support</h3><div class="actions"><a class="secondary" href="https://xdaforums.com/t/rom-foles-12-unofficial-lineageos-19-1.4488611/">XDA thread</a><a class="secondary" href="https://t.me/MotoZ4">Telegram group</a><a class="secondary" href="https://github.com/Fazwalrus/android-releases/releases">All GitHub releases</a></div></div>
 <details class="sub"><summary>Older builds and mirrors</summary><p>Historical builds are not current recommendations.</p><div class="actions"><a class="secondary" href="https://androidfilehost.com/?fid=14871746926876820552">LineageOS 19.1 · Sep 2022 · AFH</a></div></details>

@@ -46,10 +46,14 @@ function populate(releases){
       const date=buildDate(asset,release);
       row.append(create('p',date+' · '+Math.round(asset.size/1048576)+' MiB','small'));
       const actions=create('div',null,'actions');
-      actions.append(link(asset.browser_download_url,'Download ZIP','button'),link(release.html_url,'Release notes','secondary'));
-      row.append(actions);
+      actions.append(link(asset.browser_download_url,'Download ZIP','button'));
       const extras=(release.assets||[]).filter(x=>x.state==='uploaded'&&safe(x.browser_download_url)&&/^(boot|dtbo|vendor_boot|vbmeta|vbmeta_system|recovery)\.img$/i.test(x.name||'')&&(release.assets||[]).filter(y=>y.name?.toLowerCase().endsWith('.zip')).length===1);
-      if(extras.length){const extra=create('div',null,'actions');for(const x of extras)extra.append(link(x.browser_download_url,x.name,'secondary'));row.append(extra);}
+      const recovery=extras.find(x=>x.name==='boot.img'&&x.label==='Lineage Recovery (boot.img)');
+      if(recovery)actions.append(link(recovery.browser_download_url,'Download Recovery','secondary'));
+      actions.append(link(release.html_url,'Release notes','secondary'));
+      row.append(actions);
+      const otherImages=extras.filter(x=>x!==recovery);
+      if(otherImages.length){const extra=create('div',null,'actions');for(const x of otherImages)extra.append(link(x.browser_download_url,x.name,'secondary'));row.append(extra);}
       if(/^sha256:[0-9a-f]{64}$/i.test(asset.digest||'')){
         const check=create('details',null,'checksum');const value=asset.digest.slice(7);
         const controls=create('div',null,'actions');const copy=create('button','Copy SHA-256','secondary copy');copy.type='button';

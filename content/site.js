@@ -28,7 +28,7 @@
     document.querySelectorAll('[data-text]').forEach(node => {
       const key = node.dataset.text, value = data.text[key];
       if (typeof value !== 'string') return;
-      if (['flashingIntro','updateIntro','installIntro'].includes(key)) rich(node, value);
+      if (['flashingIntro','updateIntro','updateReboot','installIntro'].includes(key)) rich(node, value);
       else node.textContent = value;
     });
     document.querySelectorAll('[data-link]').forEach(node => {
@@ -82,7 +82,7 @@
     document.querySelectorAll('[data-text]').forEach(node=>{
       const key=node.dataset.text;
       if (key.endsWith('Brand') || key==='sideloadCommand') return;
-      makeEditable(node,'text',key,['flashingIntro','updateIntro','installIntro'].includes(key));
+      makeEditable(node,'text',key,['flashingIntro','updateIntro','updateReboot','installIntro'].includes(key));
     });
     document.querySelectorAll('[data-link]').forEach(node=>makeEditable(node,'links',node.dataset.link,false));
     document.querySelectorAll('[data-step]').forEach(node=>{

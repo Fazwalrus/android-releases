@@ -9,13 +9,13 @@
     "deviceName": "Moto Z4",
     "flashingHeading": "Flashing instructions",
     "mirrorsHeading": "Older builds and mirrors",
-    "updateHeading": "Updating a compatible Foles 19.1 build",
+    "updateHeading": "Updating a compatible LineageOS 19.1 build",
     "installHeading": "Installing from stock or another ROM",
     "sourcesHeading": "Source trees",
     "supportHeading": "Support",
-    "flashingIntro": "For LineageOS 19.1 on the Moto Z4 (`foles`) only. Back up your data first. You need an unlocked bootloader and [ADB and Fastboot](https://developer.android.com/tools/releases/platform-tools). The original [XDA post](https://xdaforums.com/posts/87389455/) lists Android 10 stock firmware `QPFS30.130-15-11-15` as the baseline.",
-    "updateIntro": "Use the ROM ZIP in LineageOS Recovery: select **Apply update > Apply from ADB**, then run the command below with your ZIP’s filename. You don’t need to flash `boot.img` separately for a routine update. If recovery rejects the package or reports an incompatible signature, stop rather than forcing it.",
-    "installIntro": "These steps follow the original Foles installation guide. This release’s `boot.img` contains LineageOS Recovery and matches the ROM ZIP, but a fresh install from stock with this exact image hasn’t been verified. A clean install erases user data.",
+    "flashingIntro": "For LineageOS 19.1 on the retail Moto Z4 (`foles`). Back up your data first. You’ll need an unlocked bootloader and [ADB and Fastboot](https://developer.android.com/tools/releases/platform-tools). This guide does not cover engineering or prototype units.",
+    "updateIntro": "Boot into LineageOS Recovery, select **Apply update > Apply from ADB**, and run the command below with your ZIP’s filename.",
+    "installIntro": "",
     "mirrorsIntro": "Historical builds are not current recommendations.",
     "footer": "Unofficial builds. Verify the device codename and follow the installation instructions for your build.",
     "sideloadCommand": "adb sideload \"your-lineage-foles.zip\""
@@ -64,7 +64,7 @@
       "command": ""
     },
     {
-      "text": "Flash the recovery-containing image to both boot slots, then select **Recovery mode** in the bootloader. If either command fails or recovery doesn’t start, stop.",
+      "text": "Flash the recovery image to both boot slots:",
       "command": "fastboot flash boot_a boot.img\nfastboot flash boot_b boot.img"
     },
     {
@@ -72,11 +72,11 @@
       "command": ""
     },
     {
-      "text": "Select **Apply update > Apply from ADB** and sideload the ROM ZIP using the command above.",
-      "command": ""
+      "text": "Select **Apply update > Apply from ADB** and sideload the ROM ZIP:",
+      "command": "adb sideload \"your-lineage-foles.zip\""
     },
     {
-      "text": "For a first install, the original guide installs the ZIP on both slots: choose **Advanced > Reboot to recovery**, then sideload the same ZIP again. Reboot to recovery once more, then select **Reboot system now**.",
+      "text": "For a first install, you can install LineageOS on both slots. To do that, choose **Advanced > Reboot to recovery** and sideload the same ZIP again. After the second sideload, reboot to recovery once more. When finished, select **Reboot system now**.",
       "command": ""
     }
   ]

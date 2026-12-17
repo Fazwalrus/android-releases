@@ -64,8 +64,8 @@
       "command": ""
     },
     {
-      "text": "Flash the recovery image to both boot slots:",
-      "command": "fastboot flash boot_a boot.img\nfastboot flash boot_b boot.img"
+      "text": "Flash the recovery image to the current slot:",
+      "command": "fastboot flash boot boot.img"
     },
     {
       "text": "In LineageOS Recovery, select **Factory reset > Format data / factory reset** for a clean install. This erases apps and files on internal storage.",

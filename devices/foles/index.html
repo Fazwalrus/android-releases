@@ -15,9 +15,8 @@
 <p data-text="installIntro"></p>
 <ol id="install-steps">
 <li>Download the ROM ZIP and its matching <code>boot.img</code>. Start the phone in bootloader mode and confirm <code>fastboot devices</code> lists it.</li>
-<li>Flash the recovery image to both boot slots:
-<pre><code>fastboot flash boot_a boot.img
-fastboot flash boot_b boot.img</code></pre></li>
+<li>Flash the recovery image to the current slot:
+<pre><code>fastboot flash boot boot.img</code></pre></li>
 <li>In LineageOS Recovery, select <strong>Factory reset &gt; Format data / factory reset</strong> for a clean install. This erases apps and files on internal storage.</li>
 <li>Select <strong>Apply update &gt; Apply from ADB</strong> and sideload the ROM ZIP:
 <pre><code>adb sideload &quot;your-lineage-foles.zip&quot;</code></pre></li>

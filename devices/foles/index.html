@@ -7,7 +7,7 @@
 <main class="wrap device-page"><section id="devices" aria-labelledby="device-title"><article class="device" id="foles" data-codename="foles"><div class="device-head"><img class="phone-art" src="https://phonesdata.com/files/models/Motorola--Moto-Z4-302.png" width="1000" height="1000" alt="Motorola Moto Z4" referrerpolicy="no-referrer"><div><div class="device-meta"><span class="eyebrow">Motorola</span><span class="badge">foles</span></div><h1 id="device-title" data-text="deviceName">Moto Z4</h1></div></div>
 <div class="inner"><div class="builds" aria-live="polite"><div class="empty"><h3>No current public build</h3><p>Published ZIPs will appear here with direct download buttons.</p></div></div>
 <details class="sub install" id="flashing"><summary data-text="flashingHeading">Flashing instructions</summary>
-<p data-text="flashingIntro">For LineageOS 19.1 on the retail Moto Z4 (<code>foles</code>). Back up your data first. You’ll need an unlocked bootloader and <a href="https://developer.android.com/tools/releases/platform-tools">ADB and Fastboot</a>. This guide does not cover engineering or prototype units.</p>
+<p data-text="flashingIntro">For LineageOS 19.1 on the Moto Z4 (<code>foles</code>). Back up your data first. You’ll need an unlocked bootloader and <a href="https://developer.android.com/tools/releases/platform-tools">ADB and Fastboot</a>.</p>
 <h3 data-text="updateHeading">Updating a compatible LineageOS 19.1 build</h3>
 <p data-text="updateIntro">Boot into LineageOS Recovery, select <strong>Apply update &gt; Apply from ADB</strong>, and run the command below with your ZIP’s filename.</p>
 <pre><code data-text="sideloadCommand">adb sideload &quot;your-lineage-foles.zip&quot;</code></pre>
@@ -21,7 +21,7 @@ fastboot flash boot_b boot.img</code></pre></li>
 <li>In LineageOS Recovery, select <strong>Factory reset &gt; Format data / factory reset</strong> for a clean install. This erases apps and files on internal storage.</li>
 <li>Select <strong>Apply update &gt; Apply from ADB</strong> and sideload the ROM ZIP:
 <pre><code>adb sideload &quot;your-lineage-foles.zip&quot;</code></pre></li>
-<li>For a first install, you can install LineageOS on both slots. To do that, choose <strong>Advanced &gt; Reboot to recovery</strong> and sideload the same ZIP again. After the second sideload, reboot to recovery once more. When finished, select <strong>Reboot system now</strong>.</li>
+<li>For a first install, you can install LineageOS on both slots. To do that, choose <strong>Advanced &gt; Reboot to recovery</strong> and sideload the same ZIP again. Reboot to recovery once more, then select <strong>Reboot system now</strong>.</li>
 </ol></details><script>
 (() => {
   const guide = document.getElementById('flashing');

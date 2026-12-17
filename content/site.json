@@ -13,7 +13,7 @@
     "installHeading": "Installing from stock or another ROM",
     "sourcesHeading": "Source trees",
     "supportHeading": "Support",
-    "flashingIntro": "For LineageOS 19.1 on the retail Moto Z4 (`foles`). Back up your data first. You’ll need an unlocked bootloader and [ADB and Fastboot](https://developer.android.com/tools/releases/platform-tools). This guide does not cover engineering or prototype units.",
+    "flashingIntro": "For LineageOS 19.1 on the Moto Z4 (`foles`). Back up your data first. You’ll need an unlocked bootloader and [ADB and Fastboot](https://developer.android.com/tools/releases/platform-tools).",
     "updateIntro": "Boot into LineageOS Recovery, select **Apply update > Apply from ADB**, and run the command below with your ZIP’s filename.",
     "installIntro": "",
     "mirrorsIntro": "Historical builds are not current recommendations.",
@@ -76,7 +76,7 @@
       "command": "adb sideload \"your-lineage-foles.zip\""
     },
     {
-      "text": "For a first install, you can install LineageOS on both slots. To do that, choose **Advanced > Reboot to recovery** and sideload the same ZIP again. After the second sideload, reboot to recovery once more. When finished, select **Reboot system now**.",
+      "text": "For a first install, you can install LineageOS on both slots. To do that, choose **Advanced > Reboot to recovery** and sideload the same ZIP again. Reboot to recovery once more, then select **Reboot system now**.",
       "command": ""
     }
   ]

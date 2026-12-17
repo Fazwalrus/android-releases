@@ -10,6 +10,6 @@ The hub shows published GitHub release assets. ROM ZIPs are attached to releases
 
 ## Visual website editor
 
-The visual editor previews homepage and Foles copy, links, and install steps. It does not manage release assets. Previewing does not write to GitHub. With only your browser and existing GitHub sign-in, use **Copy changes** and **Open file on GitHub**, replace the file contents, then commit to a new branch and open a draft pull request. Merging that pull request updates the public site.
+Open the [editor](https://fazwalrus.github.io/android-releases/edit/), then click and type directly on the page. Save draft keeps edits in the current browser. Download draft exports them for review without changing the published site or any ROM release.
 
-To preview locally without signing in, run `python3 -m http.server --bind 127.0.0.1 8765` from an **exported copy of the public site files**, then open `http://127.0.0.1:8765/edit/`. For owner-only GitHub saving and hosted setup, see the [editor backend instructions](backend/README.md).
+For developer-only backend setup, see [backend/README.md](backend/README.md). The GitHub Pages editor does not send edits to that backend.

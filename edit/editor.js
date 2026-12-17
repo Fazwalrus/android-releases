@@ -11,12 +11,33 @@ const labels = {
   mirrorsHeading:'Older builds heading',mirrorsIntro:'Older builds description',footer:'Footer note'
 };
 let data, baseSha, online = false, busy = false, initial;
+const copy = element('copy'), download = element('download'), exported = element('export-text');
+const cacheKey = 'fazwalrus-site-editor-draft-v1';
+function preserve() {
+  try {
+    if (dirty()) localStorage.setItem(cacheKey,JSON.stringify({base:initial,content:data}));
+    else localStorage.removeItem(cacheKey);
+    return true;
+  } catch {return false;}
+}
+function restoreDraft() {
+  try {
+    const cached=JSON.parse(localStorage.getItem(cacheKey));
+    if (cached?.base === initial && cached.content?.text && cached.content?.links && Array.isArray(cached.content?.steps)) {
+      data=cached.content; return true;
+    }
+  } catch {}
+  return false;
+}
 const keymap = new Map();
 const node = (tag, text) => {const n = document.createElement(tag); if (text) n.textContent = text; return n;};
 const dirty = () => data && JSON.stringify(data) !== initial;
 const changed = () => {
   preview.contentWindow?.postMessage({kind:'site-editor-preview',content:data}, location.origin);
   save.disabled = !online || !dirty() || busy;
+  copy.disabled = download.disabled = !dirty();
+  if (data) preserve();
+  if (!element('manual-copy').hidden && data) exported.value = JSON.stringify(data,null,2)+'\n';
 };
 function field(parent, title, value, onInput, type, fieldKey) {
   const label = node('label',title), control = node(type === 'long' ? 'textarea' : 'input');
@@ -95,7 +116,35 @@ window.addEventListener('message',({origin,source,data:event}) => {
 });
 form.addEventListener('submit',event => event.preventDefault());
 window.addEventListener('beforeunload',event => {
-  if (dirty()) {event.preventDefault();event.returnValue = '';}
+  if (dirty() && !preserve()) {event.preventDefault();event.returnValue = '';}
+});
+function exportChanges() {
+  if (!data || !dirty()) return null;
+  if (!form.reportValidity() || Object.values(data.links).some(link => !https(link.url))) {
+    status.textContent = 'Use a valid HTTPS URL for every link.'; return null;
+  }
+  if (data.steps.some(step => !step.text.trim())) {
+    status.textContent = 'Enter instructions for every flashing step.'; return null;
+  }
+  return JSON.stringify(data,null,2)+'\n';
+}
+copy.addEventListener('click',async () => {
+  const content = exportChanges(); if (content == null) return;
+  try {
+    await navigator.clipboard.writeText(content);
+    status.textContent='Changes copied. Open the file on GitHub and paste.';
+    element('manual-copy').hidden=true;
+  } catch {
+    exported.value=content; element('manual-copy').hidden=false; exported.focus(); exported.select();
+    status.textContent='Clipboard unavailable. Copy the selected text or download it.';
+  }
+});
+download.addEventListener('click',() => {
+  const content = exportChanges(); if (content == null) return;
+  const url=URL.createObjectURL(new Blob([content],{type:'application/json'}));
+  const a=node('a'); a.href=url; a.download='site.json'; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+  status.textContent='Downloaded site.json. Open it and paste its contents into GitHub.';
 });
 save.addEventListener('click',async() => {
   if (!online || !dirty() || busy) return;
@@ -119,19 +168,21 @@ save.addEventListener('click',async() => {
     if (!session.authenticated) {
       const loginUrl = new URL(session.loginUrl || '/api/login',location.origin);
       if (loginUrl.origin === location.origin && loginUrl.pathname === '/api/login') {login.href=loginUrl.href; login.hidden=false;}
-      status.textContent='Sign in before editing if you want to save your changes.';
+      status.textContent='Use your existing GitHub sign-in below, or connect the editor to save directly.';
     } else {
       const result = await api('content');
       data=result.content; baseSha=result.baseSha; online=true;
       status.textContent='Signed in. Saving opens a public draft PR; it does not publish to the live site.';
     }
-  } catch {status.textContent='Preview only. GitHub saving is not configured here.';}
+  } catch {status.textContent='Edit and preview here, then copy your changes to GitHub to open a draft.';}
   try {
     if (!data) {
       const response = await fetch('../content/site.json');
       if (!response.ok) throw Error();
       data = await response.json();
     }
-    initial=JSON.stringify(data); render(); changed();
+    initial=JSON.stringify(data);
+    if (restoreDraft()) status.textContent='Restored your unsaved edits from this browser.';
+    render(); changed();
   } catch {status.textContent='Could not load site content. Reload the page to try again.';}
 })();

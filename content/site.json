@@ -14,6 +14,7 @@
     "sourcesHeading": "Source trees",
     "supportHeading": "Support",
     "flashingIntro": "For LineageOS 19.1 on the Moto Z4 (`foles`). Back up your data first. You’ll need an unlocked bootloader and [ADB and Fastboot](https://developer.android.com/tools/releases/platform-tools).",
+    "updateReboot": "Once the sideload succeeds, select **Reboot system now**.",
     "updateIntro": "Boot into LineageOS Recovery, select **Apply update > Apply from ADB**, and run the command below with your ZIP’s filename.",
     "installIntro": "",
     "mirrorsIntro": "Historical builds are not current recommendations.",

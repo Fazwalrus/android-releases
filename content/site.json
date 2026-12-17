@@ -1,0 +1,83 @@
+{
+  "text": {
+    "homeBrand": "Fazwalrus Releases",
+    "headline": "Android Releases",
+    "intro": "ROM downloads and release notes, organized by device.",
+    "devicesHeading": "Devices",
+    "homeDeviceName": "Moto Z4",
+    "deviceBrand": "Fazwalrus Releases",
+    "deviceName": "Moto Z4",
+    "flashingHeading": "Flashing instructions",
+    "mirrorsHeading": "Older builds and mirrors",
+    "updateHeading": "Updating a compatible Foles 19.1 build",
+    "installHeading": "Installing from stock or another ROM",
+    "sourcesHeading": "Source trees",
+    "supportHeading": "Support",
+    "flashingIntro": "For LineageOS 19.1 on the Moto Z4 (`foles`) only. Back up your data first. You need an unlocked bootloader and [ADB and Fastboot](https://developer.android.com/tools/releases/platform-tools). The original [XDA post](https://xdaforums.com/posts/87389455/) lists Android 10 stock firmware `QPFS30.130-15-11-15` as the baseline.",
+    "updateIntro": "Use the ROM ZIP in LineageOS Recovery: select **Apply update > Apply from ADB**, then run the command below with your ZIP’s filename. You don’t need to flash `boot.img` separately for a routine update. If recovery rejects the package or reports an incompatible signature, stop rather than forcing it.",
+    "installIntro": "These steps follow the original Foles installation guide. This release’s `boot.img` contains LineageOS Recovery and matches the ROM ZIP, but a fresh install from stock with this exact image hasn’t been verified. A clean install erases user data.",
+    "mirrorsIntro": "Historical builds are not current recommendations.",
+    "footer": "Unofficial builds. Verify the device codename and follow the installation instructions for your build.",
+    "sideloadCommand": "adb sideload \"your-lineage-foles.zip\""
+  },
+  "links": {
+    "device": {
+      "label": "Device",
+      "url": "https://github.com/Fazwalrus/android_device_motorola_foles"
+    },
+    "common-device": {
+      "label": "Common Device",
+      "url": "https://github.com/Fazwalrus/android_device_motorola_sm6150-common"
+    },
+    "vendor": {
+      "label": "Vendor",
+      "url": "https://github.com/Fazwalrus/android_vendor_motorola_foles"
+    },
+    "common-vendor": {
+      "label": "Common Vendor",
+      "url": "https://github.com/Fazwalrus/proprietary_vendor_motorola_sm6150-common"
+    },
+    "kernel": {
+      "label": "Kernel",
+      "url": "https://github.com/Fazwalrus/android_kernel_motorola_sm6150"
+    },
+    "xda-thread": {
+      "label": "XDA thread",
+      "url": "https://xdaforums.com/t/rom-foles-12-unofficial-lineageos-19-1.4488611/"
+    },
+    "telegram-group": {
+      "label": "Telegram group",
+      "url": "https://t.me/MotoZ4"
+    },
+    "all-github-releases": {
+      "label": "All GitHub releases",
+      "url": "https://github.com/Fazwalrus/android-releases/releases"
+    },
+    "archive": {
+      "label": "LineageOS 19.1 · Sep 2022 · AFH",
+      "url": "https://androidfilehost.com/?fid=14871746926876820552"
+    }
+  },
+  "steps": [
+    {
+      "text": "Download the ROM ZIP and its matching `boot.img`. Start the phone in bootloader mode and confirm `fastboot devices` lists it.",
+      "command": ""
+    },
+    {
+      "text": "Flash the recovery-containing image to both boot slots, then select **Recovery mode** in the bootloader. If either command fails or recovery doesn’t start, stop.",
+      "command": "fastboot flash boot_a boot.img\nfastboot flash boot_b boot.img"
+    },
+    {
+      "text": "In LineageOS Recovery, select **Factory reset > Format data / factory reset** for a clean install. This erases apps and files on internal storage.",
+      "command": ""
+    },
+    {
+      "text": "Select **Apply update > Apply from ADB** and sideload the ROM ZIP using the command above.",
+      "command": ""
+    },
+    {
+      "text": "For a first install, the original guide installs the ZIP on both slots: choose **Advanced > Reboot to recovery**, then sideload the same ZIP again. Reboot to recovery once more, then select **Reboot system now**.",
+      "command": ""
+    }
+  ]
+}

@@ -65,7 +65,7 @@ function populate(releases){
     if(!rows.length)return;
     host.replaceChildren();
     const archive=create('details',null,'sub');
-    if(rows.length>1)archive.append(create('summary','Previous GitHub builds ('+(rows.length-1)+')'));
+    if(rows.length>1)archive.append(create('summary','Previous builds ('+(rows.length-1)+')'));
     for(const [i,{release,asset}] of rows.entries()){
       const row=create('div',null,'release');
       row.append(create('span','Unofficial build','eyebrow'),create('h3',(release.name||release.tag_name).replace(/\s+\(\d{4}-\d{2}-\d{2} test build\)$/i,'')));
